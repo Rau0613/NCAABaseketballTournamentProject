@@ -116,6 +116,7 @@
             createMemberLabel.TabIndex = 19;
             createMemberLabel.Text = "Create Member";
             createMemberLabel.UseVisualStyleBackColor = true;
+            createMemberLabel.Click += createMemberLabel_Click;
             // 
             // cellphoneValue
             // 

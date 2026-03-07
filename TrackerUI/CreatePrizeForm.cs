@@ -28,16 +28,22 @@ namespace TrackerUI
             prizeAmountValue.Text = "0";
             prizePercentageValue.Text = "0";
         }
+
+        /// <summary>
+        /// if判断输入的值是否合理，再将输入的值存入数据库
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void createPrizeButton_Click(object sender, EventArgs e)
         {
             if (ValidateForm())
             {
                 PrizeModel model = new PrizeModel(
                     placeNameValue.Text,
-                    placeNumberValue.Text, 
-                    prizeAmountValue.Text, 
+                    placeNumberValue.Text,
+                    prizeAmountValue.Text,
                     prizePercentageValue.Text);
-                
+
                 foreach (IDataConnection db in GlobalConfig.Connections)
                 {
                     db.CreatePrize(model);
@@ -55,11 +61,12 @@ namespace TrackerUI
         private bool ValidateForm()
         {
             bool output = true;
+            // 将placeNumberValue.Text尝试转换成int类型的placeNumber，返回布尔值
             bool placeNumberValidNumber = int.TryParse(placeNumberValue.Text, out int placeNumber);
 
             if (placeNumberValidNumber == false)
-            { 
-                output = false; 
+            {
+                output = false;
             }
 
             if (placeNumber < 1)
@@ -76,7 +83,7 @@ namespace TrackerUI
             bool prizePercentageValid = double.TryParse(prizePercentageValue.Text, out double prizePercentage);
 
             if (prizeAmountValid == false || prizePercentageValid == false)
-            { 
+            {
                 output = false;
             }
 

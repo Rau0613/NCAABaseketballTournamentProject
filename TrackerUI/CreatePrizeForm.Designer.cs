@@ -47,10 +47,9 @@
             createPrizeButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
             createPrizeButton.FlatAppearance.MouseOverBackColor = Color.White;
             createPrizeButton.FlatStyle = FlatStyle.Flat;
-            createPrizeButton.Location = new Point(150, 349);
-            createPrizeButton.Margin = new Padding(2, 2, 2, 2);
+            createPrizeButton.Location = new Point(236, 493);
             createPrizeButton.Name = "createPrizeButton";
-            createPrizeButton.Size = new Size(119, 47);
+            createPrizeButton.Size = new Size(187, 66);
             createPrizeButton.TabIndex = 43;
             createPrizeButton.Text = "Create Prize";
             createPrizeButton.UseVisualStyleBackColor = true;
@@ -59,10 +58,9 @@
             // prizePercentageValue
             // 
             prizePercentageValue.BorderStyle = BorderStyle.FixedSingle;
-            prizePercentageValue.Location = new Point(228, 295);
-            prizePercentageValue.Margin = new Padding(2, 2, 2, 2);
+            prizePercentageValue.Location = new Point(358, 416);
             prizePercentageValue.Name = "prizePercentageValue";
-            prizePercentageValue.Size = new Size(136, 23);
+            prizePercentageValue.Size = new Size(213, 30);
             prizePercentageValue.TabIndex = 42;
             // 
             // prizePercentageLabel
@@ -70,10 +68,9 @@
             prizePercentageLabel.AutoSize = true;
             prizePercentageLabel.BackColor = Color.White;
             prizePercentageLabel.Font = new Font("Microsoft YaHei UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 134);
-            prizePercentageLabel.Location = new Point(63, 290);
-            prizePercentageLabel.Margin = new Padding(2, 0, 2, 0);
+            prizePercentageLabel.Location = new Point(99, 409);
             prizePercentageLabel.Name = "prizePercentageLabel";
-            prizePercentageLabel.Size = new Size(172, 26);
+            prizePercentageLabel.Size = new Size(250, 37);
             prizePercentageLabel.TabIndex = 41;
             prizePercentageLabel.Text = "Prize Percentage";
             // 
@@ -82,20 +79,18 @@
             orLabel.AutoSize = true;
             orLabel.BackColor = Color.White;
             orLabel.Font = new Font("Microsoft YaHei UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 134);
-            orLabel.Location = new Point(184, 246);
-            orLabel.Margin = new Padding(2, 0, 2, 0);
+            orLabel.Location = new Point(289, 347);
             orLabel.Name = "orLabel";
-            orLabel.Size = new Size(48, 26);
+            orLabel.Size = new Size(71, 37);
             orLabel.TabIndex = 40;
             orLabel.Text = "-or-";
             // 
             // prizeAmountValue
             // 
             prizeAmountValue.BorderStyle = BorderStyle.FixedSingle;
-            prizeAmountValue.Location = new Point(228, 200);
-            prizeAmountValue.Margin = new Padding(2, 2, 2, 2);
+            prizeAmountValue.Location = new Point(358, 282);
             prizeAmountValue.Name = "prizeAmountValue";
-            prizeAmountValue.Size = new Size(136, 23);
+            prizeAmountValue.Size = new Size(213, 30);
             prizeAmountValue.TabIndex = 39;
             // 
             // prizeAmountLabel
@@ -103,20 +98,18 @@
             prizeAmountLabel.AutoSize = true;
             prizeAmountLabel.BackColor = Color.White;
             prizeAmountLabel.Font = new Font("Microsoft YaHei UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 134);
-            prizeAmountLabel.Location = new Point(59, 196);
-            prizeAmountLabel.Margin = new Padding(2, 0, 2, 0);
+            prizeAmountLabel.Location = new Point(93, 277);
             prizeAmountLabel.Name = "prizeAmountLabel";
-            prizeAmountLabel.Size = new Size(142, 26);
+            prizeAmountLabel.Size = new Size(208, 37);
             prizeAmountLabel.TabIndex = 38;
             prizeAmountLabel.Text = "Prize Amount";
             // 
             // placeNameValue
             // 
             placeNameValue.BorderStyle = BorderStyle.FixedSingle;
-            placeNameValue.Location = new Point(228, 160);
-            placeNameValue.Margin = new Padding(2, 2, 2, 2);
+            placeNameValue.Location = new Point(358, 226);
             placeNameValue.Name = "placeNameValue";
-            placeNameValue.Size = new Size(136, 23);
+            placeNameValue.Size = new Size(213, 30);
             placeNameValue.TabIndex = 37;
             // 
             // placeNamelabel
@@ -124,20 +117,18 @@
             placeNamelabel.AutoSize = true;
             placeNamelabel.BackColor = Color.White;
             placeNamelabel.Font = new Font("Microsoft YaHei UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 134);
-            placeNamelabel.Location = new Point(59, 155);
-            placeNamelabel.Margin = new Padding(2, 0, 2, 0);
+            placeNamelabel.Location = new Point(93, 219);
             placeNamelabel.Name = "placeNamelabel";
-            placeNamelabel.Size = new Size(125, 26);
+            placeNamelabel.Size = new Size(181, 37);
             placeNamelabel.TabIndex = 36;
             placeNamelabel.Text = "Place Name";
             // 
             // placeNumberValue
             // 
             placeNumberValue.BorderStyle = BorderStyle.FixedSingle;
-            placeNumberValue.Location = new Point(228, 117);
-            placeNumberValue.Margin = new Padding(2, 2, 2, 2);
+            placeNumberValue.Location = new Point(358, 165);
             placeNumberValue.Name = "placeNumberValue";
-            placeNumberValue.Size = new Size(136, 23);
+            placeNumberValue.Size = new Size(213, 30);
             placeNumberValue.TabIndex = 35;
             // 
             // placeNumberLabel
@@ -145,10 +136,9 @@
             placeNumberLabel.AutoSize = true;
             placeNumberLabel.BackColor = Color.White;
             placeNumberLabel.Font = new Font("Microsoft YaHei UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 134);
-            placeNumberLabel.Location = new Point(59, 112);
-            placeNumberLabel.Margin = new Padding(2, 0, 2, 0);
+            placeNumberLabel.Location = new Point(93, 158);
             placeNumberLabel.Name = "placeNumberLabel";
-            placeNumberLabel.Size = new Size(147, 26);
+            placeNumberLabel.Size = new Size(214, 37);
             placeNumberLabel.TabIndex = 34;
             placeNumberLabel.Text = "Place Number";
             // 
@@ -157,18 +147,19 @@
             createPrizeLabel.AutoSize = true;
             createPrizeLabel.BackColor = SystemColors.ButtonHighlight;
             createPrizeLabel.Font = new Font("Microsoft YaHei UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 134);
-            createPrizeLabel.Location = new Point(28, 37);
+            createPrizeLabel.Location = new Point(44, 52);
+            createPrizeLabel.Margin = new Padding(5, 0, 5, 0);
             createPrizeLabel.Name = "createPrizeLabel";
-            createPrizeLabel.Size = new Size(212, 42);
+            createPrizeLabel.Size = new Size(316, 64);
             createPrizeLabel.TabIndex = 33;
             createPrizeLabel.Text = "Create Prize";
             // 
             // CreatePrizeForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 17F);
+            AutoScaleDimensions = new SizeF(11F, 24F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(426, 438);
+            ClientSize = new Size(669, 618);
             Controls.Add(createPrizeButton);
             Controls.Add(prizePercentageValue);
             Controls.Add(prizePercentageLabel);
@@ -180,7 +171,6 @@
             Controls.Add(placeNumberValue);
             Controls.Add(placeNumberLabel);
             Controls.Add(createPrizeLabel);
-            Margin = new Padding(2, 2, 2, 2);
             Name = "CreatePrizeForm";
             Text = "CreatePrizeForm";
             ResumeLayout(false);

@@ -16,6 +16,7 @@ namespace TrackerLibrary.DataAccess
 
             int currentId = 1;
 
+            // 如果有Id就寻找最大Id，OrderByDescending按 Id 从大到小排序
             if (prizes.Count > 0)
             {
                 currentId = prizes.OrderByDescending(x => x.Id).First().Id + 1;
@@ -25,9 +26,34 @@ namespace TrackerLibrary.DataAccess
 
             prizes.Add(model);
 
+            // 如果没有文件，保存时会自动创建，但是会将原文件覆盖
             prizes.SaveToPrizeFile(PrizesFile);
 
             return model;
         }
+
+        private const string PersonFile = "PersonModels.csv";
+        public PersonModel CreatePerson(PersonModel model)
+        {
+            List<PersonModel> person = PersonFile.FullFilePath().LoadFile().ConvertToPersonModels();
+
+            int currentId = 1;
+
+            // 如果有Id就寻找最大Id，OrderByDescending按 Id 从大到小排序
+            if (person.Count > 0)
+            {
+                currentId = person.OrderByDescending(x => x.Id).First().Id + 1;
+            }
+
+            model.Id = currentId;
+
+            person.Add(model);
+
+            // 如果没有文件，保存时会自动创建，但是会将原文件覆盖
+            person.SaveToPersonFile(PersonFile);
+
+            return model;
+        }
+
     }
 }

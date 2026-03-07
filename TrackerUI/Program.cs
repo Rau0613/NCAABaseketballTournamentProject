@@ -13,8 +13,7 @@ namespace TrackerUI
             ApplicationConfiguration.Initialize();
 
             TrackerLibrary.GlobalConfig.InitializeConnection(true, true);
-            Application.Run(new CreatePrizeForm());
-
+            Application.Run(new CreateTeamForm());
         }
     }
 }
