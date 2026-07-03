@@ -38,7 +38,7 @@
             // loadExitingTournamentDropDown
             // 
             loadExitingTournamentDropDown.FormattingEnabled = true;
-            loadExitingTournamentDropDown.Location = new Point(183, 213);
+            loadExitingTournamentDropDown.Location = new Point(92, 215);
             loadExitingTournamentDropDown.Name = "loadExitingTournamentDropDown";
             loadExitingTournamentDropDown.Size = new Size(403, 32);
             loadExitingTournamentDropDown.TabIndex = 36;
@@ -48,7 +48,7 @@
             loadExitingTournamentLabel.AutoSize = true;
             loadExitingTournamentLabel.BackColor = Color.White;
             loadExitingTournamentLabel.Font = new Font("Microsoft YaHei UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 134);
-            loadExitingTournamentLabel.Location = new Point(144, 151);
+            loadExitingTournamentLabel.Location = new Point(55, 121);
             loadExitingTournamentLabel.Name = "loadExitingTournamentLabel";
             loadExitingTournamentLabel.Size = new Size(480, 47);
             loadExitingTournamentLabel.TabIndex = 35;
@@ -59,7 +59,7 @@
             tournamentDashboardLabel.AutoSize = true;
             tournamentDashboardLabel.BackColor = Color.White;
             tournamentDashboardLabel.Font = new Font("Microsoft YaHei UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 134);
-            tournamentDashboardLabel.Location = new Point(158, 38);
+            tournamentDashboardLabel.Location = new Point(67, 40);
             tournamentDashboardLabel.Name = "tournamentDashboardLabel";
             tournamentDashboardLabel.Size = new Size(453, 47);
             tournamentDashboardLabel.TabIndex = 37;
@@ -71,12 +71,13 @@
             createTournamentButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
             createTournamentButton.FlatAppearance.MouseOverBackColor = Color.White;
             createTournamentButton.FlatStyle = FlatStyle.Flat;
-            createTournamentButton.Location = new Point(235, 354);
+            createTournamentButton.Location = new Point(144, 356);
             createTournamentButton.Name = "createTournamentButton";
             createTournamentButton.Size = new Size(298, 71);
             createTournamentButton.TabIndex = 38;
             createTournamentButton.Text = "Create Tournament";
             createTournamentButton.UseVisualStyleBackColor = true;
+            createTournamentButton.Click += createTournamentButton_Click;
             // 
             // loadTournamentButton
             // 
@@ -84,19 +85,20 @@
             loadTournamentButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
             loadTournamentButton.FlatAppearance.MouseOverBackColor = Color.White;
             loadTournamentButton.FlatStyle = FlatStyle.Flat;
-            loadTournamentButton.Location = new Point(276, 277);
+            loadTournamentButton.Location = new Point(185, 279);
             loadTournamentButton.Name = "loadTournamentButton";
             loadTournamentButton.Size = new Size(216, 56);
             loadTournamentButton.TabIndex = 38;
             loadTournamentButton.Text = "Load Tournament";
             loadTournamentButton.UseVisualStyleBackColor = true;
+            loadTournamentButton.Click += loadTournamentButton_Click;
             // 
             // TournamentDashboardForm
             // 
             AutoScaleDimensions = new SizeF(11F, 24F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(757, 510);
+            ClientSize = new Size(610, 493);
             Controls.Add(loadTournamentButton);
             Controls.Add(createTournamentButton);
             Controls.Add(tournamentDashboardLabel);

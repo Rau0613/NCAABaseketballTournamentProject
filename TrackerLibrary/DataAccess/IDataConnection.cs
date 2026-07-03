@@ -9,9 +9,13 @@ namespace TrackerLibrary.DataAccess
 {
     public interface IDataConnection
     {
-        // 传入一个没有Id的PrizeModel对象，返回一个有Id的对象
-        PrizeModel CreatePrize(PrizeModel model);
-        // 传入一个没有Id的PersonModel对象，返回一个有Id的对象
-        PersonModel CreatePerson(PersonModel model);
+        void CreatePrize(PrizeModel model);
+        void CreatePerson(PersonModel model);
+        void CreateTeam(TeamModel model);
+        void CreateTournament(TournamentModel model);
+        void UpdateMatchup(MatchupModel model);
+        List<PersonModel> GetPersonAll();
+        List<TeamModel> GetTeamAll();
+        List<TournamentModel> GetTournamentAll();
     }
 }

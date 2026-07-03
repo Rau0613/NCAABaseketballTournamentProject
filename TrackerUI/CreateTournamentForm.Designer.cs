@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             createTournamentButton = new Button();
-            deletePrizeSelectedButton = new Button();
+            removePrizeSelectedButton = new Button();
             prizesLabel = new Label();
             prizesListBox = new ListBox();
-            deletePlayerSelectedButton = new Button();
+            removePlayerSelectedButton = new Button();
             tournamentPlayersLabel = new Label();
             tournamentPlayersListBox = new ListBox();
             createPrizeButton = new Button();
@@ -59,19 +59,21 @@
             createTournamentButton.TabIndex = 41;
             createTournamentButton.Text = "Create Tournament";
             createTournamentButton.UseVisualStyleBackColor = true;
+            createTournamentButton.Click += createTournamentButton_Click;
             // 
-            // deletePrizeSelectedButton
+            // removePrizeSelectedButton
             // 
-            deletePrizeSelectedButton.FlatAppearance.BorderColor = Color.Silver;
-            deletePrizeSelectedButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
-            deletePrizeSelectedButton.FlatAppearance.MouseOverBackColor = Color.White;
-            deletePrizeSelectedButton.FlatStyle = FlatStyle.Flat;
-            deletePrizeSelectedButton.Location = new Point(951, 473);
-            deletePrizeSelectedButton.Name = "deletePrizeSelectedButton";
-            deletePrizeSelectedButton.Size = new Size(118, 62);
-            deletePrizeSelectedButton.TabIndex = 40;
-            deletePrizeSelectedButton.Text = "Delete Selected";
-            deletePrizeSelectedButton.UseVisualStyleBackColor = true;
+            removePrizeSelectedButton.FlatAppearance.BorderColor = Color.Silver;
+            removePrizeSelectedButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
+            removePrizeSelectedButton.FlatAppearance.MouseOverBackColor = Color.White;
+            removePrizeSelectedButton.FlatStyle = FlatStyle.Flat;
+            removePrizeSelectedButton.Location = new Point(951, 473);
+            removePrizeSelectedButton.Name = "removePrizeSelectedButton";
+            removePrizeSelectedButton.Size = new Size(118, 62);
+            removePrizeSelectedButton.TabIndex = 40;
+            removePrizeSelectedButton.Text = "Remove Selected";
+            removePrizeSelectedButton.UseVisualStyleBackColor = true;
+            removePrizeSelectedButton.Click += removePrizeSelectedButton_Click;
             // 
             // prizesLabel
             // 
@@ -80,9 +82,9 @@
             prizesLabel.Location = new Point(508, 332);
             prizesLabel.Margin = new Padding(5, 0, 5, 0);
             prizesLabel.Name = "prizesLabel";
-            prizesLabel.Size = new Size(409, 64);
+            prizesLabel.Size = new Size(170, 64);
             prizesLabel.TabIndex = 39;
-            prizesLabel.Text = "Teams / Players";
+            prizesLabel.Text = "Prizes";
             // 
             // prizesListBox
             // 
@@ -94,18 +96,19 @@
             prizesListBox.Size = new Size(419, 170);
             prizesListBox.TabIndex = 38;
             // 
-            // deletePlayerSelectedButton
+            // removePlayerSelectedButton
             // 
-            deletePlayerSelectedButton.FlatAppearance.BorderColor = Color.Silver;
-            deletePlayerSelectedButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
-            deletePlayerSelectedButton.FlatAppearance.MouseOverBackColor = Color.White;
-            deletePlayerSelectedButton.FlatStyle = FlatStyle.Flat;
-            deletePlayerSelectedButton.Location = new Point(951, 187);
-            deletePlayerSelectedButton.Name = "deletePlayerSelectedButton";
-            deletePlayerSelectedButton.Size = new Size(118, 62);
-            deletePlayerSelectedButton.TabIndex = 37;
-            deletePlayerSelectedButton.Text = "Delete Selected";
-            deletePlayerSelectedButton.UseVisualStyleBackColor = true;
+            removePlayerSelectedButton.FlatAppearance.BorderColor = Color.Silver;
+            removePlayerSelectedButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
+            removePlayerSelectedButton.FlatAppearance.MouseOverBackColor = Color.White;
+            removePlayerSelectedButton.FlatStyle = FlatStyle.Flat;
+            removePlayerSelectedButton.Location = new Point(951, 187);
+            removePlayerSelectedButton.Name = "removePlayerSelectedButton";
+            removePlayerSelectedButton.Size = new Size(118, 62);
+            removePlayerSelectedButton.TabIndex = 37;
+            removePlayerSelectedButton.Text = "Remove Selected";
+            removePlayerSelectedButton.UseVisualStyleBackColor = true;
+            removePlayerSelectedButton.Click += removePlayerSelectedButton_Click;
             // 
             // tournamentPlayersLabel
             // 
@@ -140,6 +143,7 @@
             createPrizeButton.TabIndex = 34;
             createPrizeButton.Text = "Create Prize";
             createPrizeButton.UseVisualStyleBackColor = true;
+            createPrizeButton.Click += createPrizeButton_Click;
             // 
             // addTeamButton
             // 
@@ -153,6 +157,7 @@
             addTeamButton.TabIndex = 33;
             addTeamButton.Text = "Add Team";
             addTeamButton.UseVisualStyleBackColor = true;
+            addTeamButton.Click += addTeamButton_Click;
             // 
             // createNewTeamLink
             // 
@@ -163,6 +168,7 @@
             createNewTeamLink.TabIndex = 32;
             createNewTeamLink.TabStop = true;
             createNewTeamLink.Text = "create new";
+            createNewTeamLink.LinkClicked += createNewTeamLink_LinkClicked;
             // 
             // addTeamDropDown
             // 
@@ -240,10 +246,10 @@
             BackColor = Color.White;
             ClientSize = new Size(1111, 724);
             Controls.Add(createTournamentButton);
-            Controls.Add(deletePrizeSelectedButton);
+            Controls.Add(removePrizeSelectedButton);
             Controls.Add(prizesLabel);
             Controls.Add(prizesListBox);
-            Controls.Add(deletePlayerSelectedButton);
+            Controls.Add(removePlayerSelectedButton);
             Controls.Add(tournamentPlayersLabel);
             Controls.Add(tournamentPlayersListBox);
             Controls.Add(createPrizeButton);
@@ -265,10 +271,10 @@
         #endregion
 
         private Button createTournamentButton;
-        private Button deletePrizeSelectedButton;
+        private Button removePrizeSelectedButton;
         private Label prizesLabel;
         private ListBox prizesListBox;
-        private Button deletePlayerSelectedButton;
+        private Button removePlayerSelectedButton;
         private Label tournamentPlayersLabel;
         private ListBox tournamentPlayersListBox;
         private Button createPrizeButton;

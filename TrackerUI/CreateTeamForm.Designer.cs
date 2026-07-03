@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             createTeamButton = new Button();
-            deleteSelectedMemberButton = new Button();
+            removeSelectedMemberButton = new Button();
             teamMemberListBox = new ListBox();
             groupBox1 = new GroupBox();
             createMemberLabel = new Button();
@@ -41,9 +41,6 @@
             lastNameLabel = new Label();
             firstNameValue = new TextBox();
             firstNameLabel = new Label();
-            addMemberButton = new Button();
-            addMemberDropDown = new ComboBox();
-            selectTeamMemberLabel = new Label();
             teamValue = new TextBox();
             teamNameLabel = new Label();
             HeaderLabel = new Label();
@@ -56,34 +53,36 @@
             createTeamButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
             createTeamButton.FlatAppearance.MouseOverBackColor = Color.White;
             createTeamButton.FlatStyle = FlatStyle.Flat;
-            createTeamButton.Location = new Point(469, 818);
+            createTeamButton.Location = new Point(310, 607);
             createTeamButton.Name = "createTeamButton";
-            createTeamButton.Size = new Size(269, 59);
+            createTeamButton.Size = new Size(451, 59);
             createTeamButton.TabIndex = 39;
             createTeamButton.Text = "Create Team";
             createTeamButton.UseVisualStyleBackColor = true;
+            createTeamButton.Click += createTeamButton_Click;
             // 
-            // deleteSelectedMemberButton
+            // removeSelectedMemberButton
             // 
-            deleteSelectedMemberButton.FlatAppearance.BorderColor = Color.Silver;
-            deleteSelectedMemberButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
-            deleteSelectedMemberButton.FlatAppearance.MouseOverBackColor = Color.White;
-            deleteSelectedMemberButton.FlatStyle = FlatStyle.Flat;
-            deleteSelectedMemberButton.Location = new Point(1073, 294);
-            deleteSelectedMemberButton.Name = "deleteSelectedMemberButton";
-            deleteSelectedMemberButton.Size = new Size(118, 62);
-            deleteSelectedMemberButton.TabIndex = 38;
-            deleteSelectedMemberButton.Text = "Delete Selected";
-            deleteSelectedMemberButton.UseVisualStyleBackColor = true;
+            removeSelectedMemberButton.FlatAppearance.BorderColor = Color.Silver;
+            removeSelectedMemberButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
+            removeSelectedMemberButton.FlatAppearance.MouseOverBackColor = Color.White;
+            removeSelectedMemberButton.FlatStyle = FlatStyle.Flat;
+            removeSelectedMemberButton.Location = new Point(983, 308);
+            removeSelectedMemberButton.Name = "removeSelectedMemberButton";
+            removeSelectedMemberButton.Size = new Size(118, 62);
+            removeSelectedMemberButton.TabIndex = 38;
+            removeSelectedMemberButton.Text = "Remove Selected";
+            removeSelectedMemberButton.UseVisualStyleBackColor = true;
+            removeSelectedMemberButton.Click += removeSelectedMemberButton_Click;
             // 
             // teamMemberListBox
             // 
             teamMemberListBox.BorderStyle = BorderStyle.FixedSingle;
             teamMemberListBox.FormattingEnabled = true;
             teamMemberListBox.ItemHeight = 24;
-            teamMemberListBox.Location = new Point(657, 120);
+            teamMemberListBox.Location = new Point(583, 120);
             teamMemberListBox.Name = "teamMemberListBox";
-            teamMemberListBox.Size = new Size(375, 626);
+            teamMemberListBox.Size = new Size(375, 458);
             teamMemberListBox.TabIndex = 37;
             // 
             // groupBox1
@@ -97,7 +96,7 @@
             groupBox1.Controls.Add(lastNameLabel);
             groupBox1.Controls.Add(firstNameValue);
             groupBox1.Controls.Add(firstNameLabel);
-            groupBox1.Location = new Point(101, 453);
+            groupBox1.Location = new Point(89, 260);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(461, 314);
             groupBox1.TabIndex = 36;
@@ -194,38 +193,6 @@
             firstNameLabel.TabIndex = 19;
             firstNameLabel.Text = "First Name";
             // 
-            // addMemberButton
-            // 
-            addMemberButton.FlatAppearance.BorderColor = Color.Silver;
-            addMemberButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 128, 128);
-            addMemberButton.FlatAppearance.MouseOverBackColor = Color.White;
-            addMemberButton.FlatStyle = FlatStyle.Flat;
-            addMemberButton.Location = new Point(160, 382);
-            addMemberButton.Name = "addMemberButton";
-            addMemberButton.Size = new Size(168, 42);
-            addMemberButton.TabIndex = 35;
-            addMemberButton.Text = "Add Member";
-            addMemberButton.UseVisualStyleBackColor = true;
-            // 
-            // addMemberDropDown
-            // 
-            addMemberDropDown.FormattingEnabled = true;
-            addMemberDropDown.Location = new Point(101, 310);
-            addMemberDropDown.Name = "addMemberDropDown";
-            addMemberDropDown.Size = new Size(326, 32);
-            addMemberDropDown.TabIndex = 34;
-            // 
-            // selectTeamMemberLabel
-            // 
-            selectTeamMemberLabel.AutoSize = true;
-            selectTeamMemberLabel.BackColor = Color.White;
-            selectTeamMemberLabel.Font = new Font("Microsoft YaHei UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 134);
-            selectTeamMemberLabel.Location = new Point(101, 247);
-            selectTeamMemberLabel.Name = "selectTeamMemberLabel";
-            selectTeamMemberLabel.Size = new Size(404, 47);
-            selectTeamMemberLabel.TabIndex = 33;
-            selectTeamMemberLabel.Text = "Select Team Member";
-            // 
             // teamValue
             // 
             teamValue.BorderStyle = BorderStyle.FixedSingle;
@@ -261,14 +228,11 @@
             AutoScaleDimensions = new SizeF(11F, 24F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(1279, 895);
+            ClientSize = new Size(1116, 689);
             Controls.Add(createTeamButton);
-            Controls.Add(deleteSelectedMemberButton);
+            Controls.Add(removeSelectedMemberButton);
             Controls.Add(teamMemberListBox);
             Controls.Add(groupBox1);
-            Controls.Add(addMemberButton);
-            Controls.Add(addMemberDropDown);
-            Controls.Add(selectTeamMemberLabel);
             Controls.Add(teamValue);
             Controls.Add(teamNameLabel);
             Controls.Add(HeaderLabel);
@@ -283,7 +247,7 @@
         #endregion
 
         private Button createTeamButton;
-        private Button deleteSelectedMemberButton;
+        private Button removeSelectedMemberButton;
         private ListBox teamMemberListBox;
         private GroupBox groupBox1;
         private Button createMemberLabel;
@@ -295,9 +259,6 @@
         internal Label lastNameLabel;
         private TextBox firstNameValue;
         internal Label firstNameLabel;
-        private Button addMemberButton;
-        private ComboBox addMemberDropDown;
-        private Label selectTeamMemberLabel;
         private TextBox teamValue;
         internal Label teamNameLabel;
         private Label HeaderLabel;

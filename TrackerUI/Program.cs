@@ -1,3 +1,5 @@
+using TrackerLibrary;
+
 namespace TrackerUI
 {
     internal static class Program
@@ -12,8 +14,8 @@ namespace TrackerUI
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            TrackerLibrary.GlobalConfig.InitializeConnection(true, true);
-            Application.Run(new CreateTeamForm());
+            GlobalConfig.InitializeConnections();
+            Application.Run(new TournamentDashboardForm());
         }
     }
 }

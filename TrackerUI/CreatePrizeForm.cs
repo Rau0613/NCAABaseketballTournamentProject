@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using TrackerLibrary;
@@ -15,22 +16,19 @@ namespace TrackerUI
 {
     public partial class CreatePrizeForm : Form
     {
-        public CreatePrizeForm()
+        IPrizeRequester callingForm;
+        public CreatePrizeForm(IPrizeRequester caller)
         {
             InitializeComponent();
-            UpdateForm();
-        }
 
-        public void UpdateForm()
-        {
-            placeNameValue.Text = "";
-            placeNumberValue.Text = "";
-            prizeAmountValue.Text = "0";
-            prizePercentageValue.Text = "0";
+            callingForm = caller;
         }
 
         /// <summary>
-        /// if判断输入的值是否合理，再将输入的值存入数据库
+        /// 创建奖项按钮点击事件
+        ///     - 输入表单信息，执行 sql 插入数据库，返回包含 Id 的奖项对象
+        ///     - 将生成的奖项对象返回添加给上一张表单的泛型列表
+        ///     - 关闭此窗口
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -38,65 +36,43 @@ namespace TrackerUI
         {
             if (ValidateForm())
             {
-                PrizeModel model = new PrizeModel(
-                    placeNameValue.Text,
-                    placeNumberValue.Text,
-                    prizeAmountValue.Text,
-                    prizePercentageValue.Text);
-
-                foreach (IDataConnection db in GlobalConfig.Connections)
+                PrizeModel model = new PrizeModel
                 {
-                    db.CreatePrize(model);
-                }
+                    PlaceName = placeNameValue.Text,
+                    PlaceNumber = int.Parse(placeNumberValue.Text),
+                    PrizeAmount = string.IsNullOrWhiteSpace(prizeAmountValue.Text) ? null : decimal.Parse(prizeAmountValue.Text),
+                    PrizePercentage = string.IsNullOrWhiteSpace(prizePercentageValue.Text) ? null : decimal.Parse(prizePercentageValue.Text)
+                };
 
-                UpdateForm();
+                GlobalConfig.Connection.CreatePrize(model);
+
+                callingForm.PrizeComplete(model);
+
+                this.Close();
             }
             else
             {
-                MessageBox.Show("This form has invalid information. Please check it and try again.");
+                MessageBox.Show("填写内容不合规，请检查");
             }
-
         }
 
+        /// <summary>
+        /// 检查输入数据格式是否符合要求
+        ///     - Place Number 的值必须为大于0的整数
+        ///     - Place NameValue 必须只由英文字母和单词之间的单个空格组成，并且总长度不能超过 16。
+        ///     - Prize Amount 的值要为大于 0 的浮点数
+        ///     - Prize Percentage 的值要为 0 到 100 的浮点数
+        ///     - Prize Amount 和 Prize Percentage 两个至少填一个
+        /// </summary>
         private bool ValidateForm()
         {
-            bool output = true;
-            // 将placeNumberValue.Text尝试转换成int类型的placeNumber，返回布尔值
-            bool placeNumberValidNumber = int.TryParse(placeNumberValue.Text, out int placeNumber);
+            bool placeNumberValid = int.TryParse(placeNumberValue.Text, out int placeNumber) && placeNumber >= 0;
+            bool placeNameValid = Regex.IsMatch(placeNameValue.Text, @"^[A-Za-z]+( [A-Za-z]+)*$") && placeNameValue.Text.Length <= 16;
+            bool prizeAmountValid = decimal.TryParse(prizeAmountValue.Text, out decimal prizeAmount) && prizeAmount > 0;
+            bool prizePercentageValid = decimal.TryParse(prizePercentageValue.Text, out decimal prizePercentage) && (prizePercentage > 0 && prizePercentage <=100);
+            bool prizeValid = prizeAmountValid || prizePercentageValid;
 
-            if (placeNumberValidNumber == false)
-            {
-                output = false;
-            }
-
-            if (placeNumber < 1)
-            {
-                output = false;
-            }
-
-            if (placeNameValue.Text.Length == 0)
-            {
-                output = false;
-            }
-
-            bool prizeAmountValid = decimal.TryParse(prizeAmountValue.Text, out decimal prizeAmount);
-            bool prizePercentageValid = double.TryParse(prizePercentageValue.Text, out double prizePercentage);
-
-            if (prizeAmountValid == false || prizePercentageValid == false)
-            {
-                output = false;
-            }
-
-            if (prizeAmount <= 0)
-            {
-                output = false;
-            }
-
-            if (prizePercentage < 0 || prizePercentage > 100)
-            {
-                output = false;
-            }
-
+            bool output = placeNumberValid && placeNameValid && prizeValid;
             return output;
         }
     }
